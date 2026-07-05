@@ -88,4 +88,30 @@ INSERT INTO shows (screen_id, movie_id, show_date, show_time) VALUES
 (4, 4, '2026-07-04', '15:00:00'),
 (4, 2, '2026-07-04', '19:00:00');
 
+-- -------------------------------------------------------------
+-- P2 Query: List all shows on a given date at a given theatre
+-- with show timings, screen details, and movie titles.
+-- -------------------------------------------------------------
+-- Example inputs: Date = '2026-07-04', Theatre ID = 1 (PVR Directors Cut)
+
+SELECT 
+    t.name AS theatre_name,
+    s.screen_number,
+    m.title AS movie_title,
+    m.language AS movie_language,
+    sh.show_date,
+    sh.show_time
+FROM 
+    shows sh
+INNER JOIN 
+    screens s ON sh.screen_id = s.screen_id
+INNER JOIN 
+    theatres t ON s.theatre_id = t.theatre_id
+INNER JOIN 
+    movies m ON sh.movie_id = m.movie_id
+WHERE 
+    t.theatre_id = 1  -- Given Theatre ID
+    AND sh.show_date = '2026-07-04' -- Given Date
+ORDER BY 
+    sh.show_time ASC;
 
